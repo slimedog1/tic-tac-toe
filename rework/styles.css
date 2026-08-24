@@ -1,21 +1,31 @@
-.body {
+*,
+*::after,
+*::before {
+    box-sizing: border-box;
+}
+
+body {
     margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
 }
 
 :root {
     --square-dimension: 100px;
-    --sign-dimension: calc((--square-dimension) * 0.85);
+    --sign-dimension: calc(var(--square-dimension) * 0.85);
 }
 
 .table {
-    height: 300px;
-    width: 300px;
+    height: 400px;
+    width: 400px;
     display: grid;
     justify-items: center;
     align-items: center;
     justify-content: center;
     align-content: center;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, auto);
 }
 
 .square {
@@ -51,4 +61,67 @@
 .square:nth-child(8),
 .square:last-child {
     border-bottom: none;
+}
+
+.square.x::before,
+.square.x::after,
+.square.o::before {
+    background-color: black;
+}
+
+.square.o::after {
+    background-color: white;
+}
+
+.square.x,
+.square.o {
+    cursor: not-allowed;
+}
+
+.square.x::before,
+.square.x::after,
+.table.x .square:not(.x):not(.o):hover::before,
+.table.x .square:not(.x):not(.o):hover::after {
+    content: '';
+    position: absolute;
+    width: calc(var(--sign-dimension) * 0.15);
+    height: var(--sign-dimension);
+}
+
+.square.x::before,
+.table.x .square:not(.x):not(.o):hover::before {
+    transform: rotate(45deg);
+}
+
+.square.x::after,
+.table.x .square:not(.x):not(.o):hover::after {
+    transform: rotate(-45deg);
+}
+
+.square.o::before,
+.square.o::after,
+.table.o .square:not(.x):not(.o):hover::before,
+.table.o .square:not(.x):not(.o):hover::after {
+    border-radius: 50%;
+    content: '';
+    position: absolute;
+}
+
+.square.o::before,
+.table.o .square:not(.o):not(.x):hover::before {
+    width: var(--sign-dimension);
+    height: var(--sign-dimension);
+}
+
+.square.o::after,
+.table.o .square:not(.x):not(.o):hover::after {
+    width: calc(var(--sign-dimension) * 0.7);
+    height: calc(var(--sign-dimension) * 0.7);
+    background-color: white;
+}
+
+.table.x .square:not(.x):not(.o):hover::before,
+.table.x .square:not(.x):not(.o):hover::after,
+.table.o .square:not(.x):not(.o):hover::before {
+    background-color: lightgrey;
 }
