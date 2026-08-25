@@ -17,6 +17,12 @@ const winElement = document.getElementById('winText')
 const winTextElement = document.querySelector('[data-message-win]')
 const resetBtn = document.getElementById('startAgain')
 
+const xPlayerCounter = document.getElementById('player1score')
+const oPlayerCounter = document.getElementById('player2score')
+
+let xWins = 0
+let oWins = 0
+
 let oTurn
 
 initiate()
@@ -63,6 +69,13 @@ function finish(draw) {
         winTextElement.innerText = 'Draw!'
     } else {
         winTextElement.innerText = ` ${oTurn ? "O" : "X"} Wins! `
+        if (oTurn) {
+            oWins++
+            oPlayerCounter.innerText = oWins
+        } else {
+            xWins++
+            xPlayerCounter.innerText = xWins
+        }
     }
     winElement.classList.add('show')
 }
