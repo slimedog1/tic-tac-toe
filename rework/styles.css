@@ -125,3 +125,37 @@ body {
 .table.o .square:not(.x):not(.o):hover::before {
     background-color: lightgrey;
 }
+
+.win-text {
+    display: none;
+    position: fixed;
+    justify-content: center;
+    align-items: center;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    font-size: large;
+    font-family: Verdana, Tahoma, sans-serif;
+    color: white;
+    flex-direction: column;
+}
+
+.win-text button {
+    font-size: 3rem;
+    background-color: white;
+    border: 1px solid black;
+    padding: .25rem .5rem;
+    cursor: pointer;
+}
+
+.win-text:hover {
+    background-color: black;
+    color: white;
+    border-color: white;
+}
+
+.win-text.show {
+    display: flex;
+}
