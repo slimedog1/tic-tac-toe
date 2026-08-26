@@ -20,17 +20,22 @@ const resetBtn = document.getElementById('startAgain')
 const xPlayerCounter = document.getElementById('player1score')
 const oPlayerCounter = document.getElementById('player2score')
 
+const undoButton = document.getElementById('backButton')
+
 let xWins = 0
 let oWins = 0
 
 let oTurn
+let moveHistory = []
 
 initiate()
 
 resetBtn.addEventListener('click', initiate)
+backButton.addEventListener('click', removeLastSign)
 
 function initiate() {
     oTurn = false
+    moveHistory = []
     squares.forEach(square => {
         square.classList.remove(xSign)
         square.classList.remove(oSign)
@@ -48,6 +53,7 @@ function click(event) {
     const signNow = oTurn ? oSign : xSign
 
     putSign(square, signNow)
+    moveHistory.push({ square, sign: signNow })
 
     if (whoWins(signNow)) {
         finish(false)
@@ -62,6 +68,22 @@ function click(event) {
 
 function putSign(square, signNow) {
     square.classList.add(signNow)
+}
+
+function removeLastSign(square, signNow) {
+    if (moveHistory === 0) return
+
+    const lastMove = moveHistory.pop()
+
+    lastMove.square.classList.remove(lastMove.sign)
+
+    lastMove.square.removeEventListener('click', click)
+    lastMove.square.addEventListener('click', click, { once: true })
+
+    winElement.classList.remove('show')
+
+    changeTurn()
+    putHoverSign()
 }
 
 function finish(draw) {
