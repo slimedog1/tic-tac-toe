@@ -28,6 +28,8 @@ let oWins = 0
 let oTurn
 let moveHistory = []
 
+let botIsO = true
+
 initiate()
 
 resetBtn.addEventListener('click', initiate)
@@ -36,6 +38,8 @@ backButton.addEventListener('click', removeLastSign)
 function initiate() {
     oTurn = false
     moveHistory = []
+    botIsO = !botIsO
+
     squares.forEach(square => {
         square.classList.remove(xSign)
         square.classList.remove(oSign)
@@ -46,22 +50,43 @@ function initiate() {
     putHoverSign()
 
     winElement.classList.remove('show')
+
+    if (oTurn === botIsO) {
+        botPlays()
+    }
 }
 
 function click(event) {
     const square = event.target
     const signNow = oTurn ? oSign : xSign
 
-    putSign(square, signNow)
-    moveHistory.push({ square, sign: signNow })
+    playMove(square, signNow)
 
-    if (whoWins(signNow)) {
+}
+
+function botPlays() {
+    const availableSquares = checkAvailableSquares()
+    let botSquare = availableSquares[Math.floor(Math.random() * availableSquares.length)]
+    const signNow = oTurn ? oSign : xSign
+
+    playMove(botSquare, signNow)
+}
+
+function playMove(square, sign) {
+    putSign(square, sign)
+    square.removeEventListener('click', click)
+    moveHistory.push({ square, sign: sign })
+
+    if (whoWins(sign)) {
         finish(false)
     } else if (checkDraw()) {
         finish(true)
     } else {
         changeTurn()
 
+        if (oTurn === botIsO) {
+            botPlays()
+        }
         putHoverSign()
     }
 }
@@ -73,16 +98,25 @@ function putSign(square, signNow) {
 function removeLastSign(square, signNow) {
     if (moveHistory === 0) return
 
-    const lastMove = moveHistory.pop()
+    let lastMove = moveHistory.pop()
 
     lastMove.square.classList.remove(lastMove.sign)
-
     lastMove.square.removeEventListener('click', click)
     lastMove.square.addEventListener('click', click, { once: true })
 
+    const botSign = botIsO ? oSign : xSign
+
+    if (lastMove.sign === botSign && moveHistory.length > 0) {
+        lastMove = moveHistory.pop()
+        lastMove.square.classList.remove(lastMove.sign)
+        lastMove.square.removeEventListener('click', click)
+        lastMove.square.addEventListener('click', click, { once: true })
+    }
+
+    oTurn = lastMove.sign === oSign
+
     winElement.classList.remove('show')
 
-    changeTurn()
     putHoverSign()
 }
 
@@ -132,3 +166,11 @@ function whoWins(signNow) {
         })
     })
 }
+
+function checkAvailableSquares() {
+    return [...squares].filter(square => {
+        return !(square.classList.contains(xSign) || square.classList.contains(oSign))
+    })
+}
+
+
