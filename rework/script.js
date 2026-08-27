@@ -52,7 +52,7 @@ function initiate() {
     winElement.classList.remove('show')
 
     if (oTurn === botIsO) {
-        botPlays()
+        setTimeout(botPlays, 300)
     }
 }
 
@@ -85,7 +85,7 @@ function playMove(square, sign) {
         changeTurn()
 
         if (oTurn === botIsO) {
-            botPlays()
+            setTimeout(botPlays, 300)
         }
         putHoverSign()
     }
@@ -96,7 +96,7 @@ function putSign(square, signNow) {
 }
 
 function removeLastSign(square, signNow) {
-    if (moveHistory === 0) return
+    if (moveHistory.length === 1) return
 
     let lastMove = moveHistory.pop()
 
@@ -116,6 +116,8 @@ function removeLastSign(square, signNow) {
     oTurn = lastMove.sign === oSign
 
     winElement.classList.remove('show')
+
+    // changeTurn()
 
     putHoverSign()
 }
