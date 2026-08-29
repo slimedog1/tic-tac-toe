@@ -27,6 +27,7 @@ const playBot = document.getElementById('playBot')
 
 const gameScreen = document.getElementById('gameScreen')
 const startMenu = document.querySelector('.start-menu')
+const mainMenu = document.getElementById('returnToMenu')
 
 let xWins = 0
 let oWins = 0
@@ -43,6 +44,8 @@ undoButton.addEventListener('click', removeLastSign)
 
 playBot.addEventListener('click', () => startGame())
 playHuman.addEventListener('click', () => startGame())
+
+mainMenu.addEventListener('click', returnToMainMenu)
 
 
 function startGame() {
@@ -195,6 +198,13 @@ function checkAvailableSquares() {
     return [...squares].filter(square => {
         return !(square.classList.contains(xSign) || square.classList.contains(oSign))
     })
+}
+
+function returnToMainMenu() {
+    winElement.classList.remove('show')
+    gameScreen.classList.remove('show')
+    playBot.classList.add('show')
+    playHuman.classList.add('show')
 }
 
 
