@@ -36,24 +36,25 @@ let oTurn
 let moveHistory = []
 
 let botIsO = true
+let vsBot = true
 
 // initiate()
 
 resetBtn.addEventListener('click', initiate)
 undoButton.addEventListener('click', removeLastSign)
 
-playBot.addEventListener('click', () => startGame())
-playHuman.addEventListener('click', () => startGame())
+playBot.addEventListener('click', () => startGame(true))
+playHuman.addEventListener('click', () => startGame(false))
 
 mainMenu.addEventListener('click', returnToMainMenu)
 
 
-function startGame() {
+function startGame(versusBot) {
+    vsBot = versusBot
+
     playBot.classList.remove('show')
     playHuman.classList.remove('show')
     gameScreen.classList.add('show')
-    // playBot.classList.add('show')
-    // playHuman.classList.add('show')
 
     initiate()
 }
@@ -74,7 +75,7 @@ function initiate() {
 
     winElement.classList.remove('show')
 
-    if (oTurn === botIsO) {
+    if (vsBot && (oTurn === botIsO)) {
         setTimeout(botPlays, 300)
     }
 }
@@ -107,7 +108,7 @@ function playMove(square, sign) {
     } else {
         changeTurn()
 
-        if (oTurn === botIsO) {
+        if (vsBot && (oTurn === botIsO)) {
             setTimeout(botPlays, 300)
         }
         putHoverSign()
@@ -159,8 +160,6 @@ function finish(draw) {
         }
     }
     winElement.classList.add('show')
-    // playBot.classList.add('show')
-    // playHuman.classList.add('show')
 }
 
 
