@@ -22,6 +22,12 @@ const oPlayerCounter = document.getElementById('player2score')
 
 const undoButton = document.getElementById('backButton')
 
+const playHuman = document.getElementById('playHuman')
+const playBot = document.getElementById('playBot')
+
+const gameScreen = document.getElementById('gameScreen')
+const startMenu = document.querySelector('.start-menu')
+
 let xWins = 0
 let oWins = 0
 
@@ -30,10 +36,24 @@ let moveHistory = []
 
 let botIsO = true
 
-initiate()
+// initiate()
 
 resetBtn.addEventListener('click', initiate)
-backButton.addEventListener('click', removeLastSign)
+undoButton.addEventListener('click', removeLastSign)
+
+playBot.addEventListener('click', () => startGame())
+playHuman.addEventListener('click', () => startGame())
+
+
+function startGame() {
+    playBot.classList.remove('show')
+    playHuman.classList.remove('show')
+    gameScreen.classList.add('show')
+    // playBot.classList.add('show')
+    // playHuman.classList.add('show')
+
+    initiate()
+}
 
 function initiate() {
     oTurn = false
@@ -136,6 +156,8 @@ function finish(draw) {
         }
     }
     winElement.classList.add('show')
+    // playBot.classList.add('show')
+    // playHuman.classList.add('show')
 }
 
 

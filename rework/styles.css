@@ -19,12 +19,6 @@ body {
     --sign-dimension: calc(var(--square-dimension) * 0.85);
 }
 
-.tool-menu {
-    display: grid;
-    grid-template-rows: repeat(3, 1fr);
-    height: 400px;
-}
-
 .table {
     height: 400px;
     width: 400px;
@@ -206,8 +200,7 @@ body {
 }
 
 .play-game {
-    /* display: none; */
-
+    display: none;
     margin: 10px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 4rem;
@@ -223,10 +216,12 @@ body {
 }
 
 .play-game.show {
-    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+
 }
 
 #playBot {
+    /* display: none; */
     background-color: #06b6d4;
     color: #0f172a;
     border: none;
@@ -237,6 +232,7 @@ body {
 }
 
 #playHuman {
+    /* display: none; */
     background-color: #f43f5e;
     color: #0f172a;
     border: none;
@@ -244,4 +240,23 @@ body {
 
 #playHuman:hover {
     background-color: #fb7185;
+}
+
+.start-menu {
+    display: flex;
+    gap: 10px;
+}
+
+.game-screen {
+    display: none;
+}
+
+.game-screen.show {
+    display: flex;
+}
+
+.tool-menu {
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    height: 400px;
 }
