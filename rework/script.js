@@ -219,6 +219,11 @@ function returnToMainMenu() {
     playBot.classList.add('show')
     playHuman.classList.add('show')
     signMenu.classList.remove('show')
+
+    xWins = 0
+    oWins = 0
+    xPlayerCounter.innerText = xWins
+    oPlayerCounter.innerText = oWins
 }
 
 function showSignMenu() {
