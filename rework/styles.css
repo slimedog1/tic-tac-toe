@@ -222,7 +222,6 @@ body {
 }
 
 #playBot {
-    /* display: none; */
     background-color: #06b6d4;
     color: #0f172a;
     border: none;
@@ -233,7 +232,6 @@ body {
 }
 
 #playHuman {
-    /* display: none; */
     background-color: #f43f5e;
     color: #0f172a;
     border: none;
@@ -260,4 +258,49 @@ body {
     display: grid;
     grid-template-rows: repeat(3, 1fr);
     height: 400px;
+}
+
+.sign-menu {
+    display: none;
+    margin: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 4rem;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+}
+
+.sign-menu button {
+    font-size: 4rem;
+    cursor: pointer;
+}
+
+.sign-menu.show {
+    display: flex;
+
+}
+
+#playX {
+    background-color: #06b6d4;
+    color: #0f172a;
+    border: none;
+    border-radius: 10px;
+    margin: 5px;
+}
+
+#playX:hover {
+    background-color: #22d3ee;
+}
+
+#playO {
+    background-color: #f43f5e;
+    color: #0f172a;
+    border: none;
+    border-radius: 10px;
+    margin: 5px;
+}
+
+#playO:hover {
+    background-color: #fb7185;
 }

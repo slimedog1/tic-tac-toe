@@ -29,6 +29,10 @@ const gameScreen = document.getElementById('gameScreen')
 const startMenu = document.querySelector('.start-menu')
 const mainMenu = document.getElementById('returnToMenu')
 
+const signMenu = document.getElementById('signMenu')
+const playX = document.getElementById('playX')
+const playO = document.getElementById('playO')
+
 let xWins = 0
 let oWins = 0
 
@@ -40,20 +44,30 @@ let vsBot = true
 
 // initiate()
 
-resetBtn.addEventListener('click', initiate)
+resetBtn.addEventListener('click', restart)
 undoButton.addEventListener('click', removeLastSign)
 
-playBot.addEventListener('click', () => startGame(true))
-playHuman.addEventListener('click', () => startGame(false))
+// playBot.addEventListener('click', () => startGame(true))
+// playHuman.addEventListener('click', () => startGame(false))
 
 mainMenu.addEventListener('click', returnToMainMenu)
 
+playBot.addEventListener('click', showSignMenu)
+playHuman.addEventListener('click', () => startGame(false))
 
-function startGame(versusBot) {
+playX.addEventListener('click', () => startGame(true, xSign))
+playO.addEventListener('click', () => startGame(true, oSign))
+
+function startGame(versusBot, playerSign) {
     vsBot = versusBot
+
+    if (versusBot) {
+        botIsO = playerSign === xSign
+    }
 
     playBot.classList.remove('show')
     playHuman.classList.remove('show')
+    signMenu.classList.remove('show')
     gameScreen.classList.add('show')
 
     initiate()
@@ -62,7 +76,7 @@ function startGame(versusBot) {
 function initiate() {
     oTurn = false
     moveHistory = []
-    botIsO = !botIsO
+    // botIsO = !botIsO
 
     squares.forEach(square => {
         square.classList.remove(xSign)
@@ -204,6 +218,21 @@ function returnToMainMenu() {
     gameScreen.classList.remove('show')
     playBot.classList.add('show')
     playHuman.classList.add('show')
+    signMenu.classList.remove('show')
 }
 
+function showSignMenu() {
+    winElement.classList.remove('show')
+    gameScreen.classList.remove('show')
+    playBot.classList.remove('show')
+    playHuman.classList.remove('show')
+    signMenu.classList.add('show')
+}
 
+function restart() {
+    if (vsBot) {
+        showSignMenu()
+    } else {
+        initiate()
+    }
+}
