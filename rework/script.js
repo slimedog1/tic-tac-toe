@@ -103,11 +103,16 @@ function click(event) {
 }
 
 function botPlays() {
-    const availableSquares = checkAvailableSquares()
-    let botSquare = availableSquares[Math.floor(Math.random() * availableSquares.length)]
-    const signNow = oTurn ? oSign : xSign
+    // const availableSquares = checkAvailableSquares()
+    // let botSquare = availableSquares[Math.floor(Math.random() * availableSquares.length)]
+    // const signNow = oTurn ? oSign : xSign
 
-    playMove(botSquare, signNow)
+    const botToken = oTurn ? oSign : xSign
+    const opponentToken = oTurn ? xSign : oSign
+    const board = buildBoard()
+    const moveIndex = getHeuristicMove(board, botToken, opponentToken)
+
+    playMove(squares[moveIndex], botToken)
 }
 
 function playMove(square, sign) {
@@ -133,8 +138,8 @@ function putSign(square, signNow) {
     square.classList.add(signNow)
 }
 
-function removeLastSign(square, signNow) {
-    if (moveHistory.length === 1) return
+function removeLastSign() {
+    if (moveHistory.length === 1 && vsBot) return
 
     let lastMove = moveHistory.pop()
 
@@ -144,7 +149,7 @@ function removeLastSign(square, signNow) {
 
     const botSign = botIsO ? oSign : xSign
 
-    if (lastMove.sign === botSign && moveHistory.length > 0) {
+    if (lastMove.sign === botSign && moveHistory.length > 0 && vsBot) {
         lastMove = moveHistory.pop()
         lastMove.square.classList.remove(lastMove.sign)
         lastMove.square.removeEventListener('click', click)
@@ -213,6 +218,19 @@ function checkAvailableSquares() {
     })
 }
 
+function buildBoard() {
+    return [...squares].map(square => {
+        if (square.classList.contains(xSign)) return xSign
+        if (square.classList.contains(oSign)) return oSign
+        return ''
+    })
+}
+
+function getRandomMove(board) {
+    const empties = board.map((v, i) => v === '' ? i : null).filter(i => i !== null)
+    return empties[Math.floor(Math.random() * empties.length)]
+}
+
 function returnToMainMenu() {
     winElement.classList.remove('show')
     gameScreen.classList.remove('show')
@@ -240,4 +258,33 @@ function restart() {
     } else {
         initiate()
     }
+}
+
+function getHeuristicMove(board, botToken, opponentToken) {
+    // 1. Check for Win or 2. Block
+    for (let token of [botToken, opponentToken]) {
+        for (let combo of winCombos) {
+            const pieces = combo.map(idx => board[idx]);
+            const tokenCount = pieces.filter(p => p === token).length;
+            const emptyCount = pieces.filter(p => p === '').length;
+
+            if (tokenCount === 2 && emptyCount === 1) {
+                return combo[pieces.indexOf('')];
+            }
+        }
+    }
+    // 3. Take Center
+    if (board[4] === '') return 4;
+    // Avoid the opposite-corners fork: if opponent holds two opposite corners
+    // and bot holds center, taking a corner lets opponent fork. Take an edge instead.
+    const oppositeCornerPairs = [[0, 8], [2, 6]]
+    if (board[4] === botToken && oppositeCornerPairs.some(([a, b]) => board[a] === opponentToken && board[b] === opponentToken)) {
+        const edges = [1, 3, 5, 7].filter(idx => board[idx] === '')
+        if (edges.length > 0) return edges[Math.floor(Math.random() * edges.length)]
+    }
+    // 4. Take Corners
+    const corners = [0, 2, 6, 8].filter(idx => board[idx] === '');
+    if (corners.length > 0) return corners[Math.floor(Math.random() * corners.length)];
+    // 5. Fallback Random
+    return getRandomMove(board);
 }
